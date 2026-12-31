@@ -7,12 +7,10 @@ module.exports = class Blind extends Device {
         super(platform, device);
 
         this.blind = new this.Service.WindowCovering(this.name, this.uuid);
-        this.services.battery = new this.Service.BatteryService(`${this.name} Battery`);
-        this.lowBatteryLimit = platform.config.lowBatteryLimit || 10;
+        this.enableBattery();
         this.addService('blind', this.blind);
         this.enablePosition();
         this.enableTargetPosition();
-        this.enableBattery();
         this.previousPosition = this.position;
     }
 
@@ -43,19 +41,6 @@ module.exports = class Blind extends Device {
         this.updateTargetPosition(this.position);
     }
 
-    enableBattery() {
-        var batteryLevel = this.services.battery.getCharacteristic(this.Characteristic.BatteryLevel);
-        batteryLevel.on('get', (callback) => {
-            callback(null, this.device.deviceInfo.battery);
-        });
-
-        var lowBatteryStatus = this.services.battery.getCharacteristic(this.Characteristic.StatusLowBattery);
-        lowBatteryStatus.on('get', (callback) => {
-            let battery = this.device.deviceInfo.battery
-            callback(null, battery <= this.lowBatteryLimit);
-        });   
-    }
-
     setTargetPosition(value, callback) {
         this.log('Setting target position to %s on blind \'%s\'', value, this.name);
         this.position = value;
@@ -66,6 +51,9 @@ module.exports = class Blind extends Device {
         .then(() => {
             if (callback)
                 callback();
+        })
+        .catch((error) => {
+            this.operationFailed(error, callback);
         });
     }
 
@@ -100,12 +88,5 @@ module.exports = class Blind extends Device {
         this.targetPosition = position;
         this.log('Updating target position to %s on blind \'%s\'', this.targetPosition, this.name);
         targetPosition.updateValue(this.targetPosition);
-    }
-
-    updateBatteryLevel() {
-        var lowBatteryStatus = this.blind.getCharacteristic(this.Characteristic.StatusLowBattery);
-        this.batteryLevel = this.device.deviceInfo.battery
-        this.log('Updating battery level to %s on blind \'%s\'', this.batteryLevel, this.name);
-        lowBatteryStatus.updateValue(this.batteryLevel <= this.lowBatteryLimit);
     }
 };

@@ -1,10 +1,10 @@
-# homebridge-ikea-tradfri-gateway
+# homebridge-ikea-tradfri-gateway-next
 
-Yet another HomeBridge plugin for the IKEA Trådfri Gateway.
+Homebridge plugin for the IKEA Trådfri Gateway, for Homebridge 1.8+ and Homebridge 2.
 
-**Please note that this module is no longer supported by me.
-However, I will continue to merge pull request but I
-do not have the ability to test anything.**
+This is a fork of [homebridge-ikea-tradfri-gateway](https://github.com/meg768/homebridge-ikea-tradfri-gateway)
+by meg768, which is no longer supported by its author. Configuration and accessory
+identities are unchanged, so existing HomeKit rooms, names and automations carry over.
 
 There are several other npm modules that connect to the IKEA Trådfri Gateway.
 
@@ -24,13 +24,22 @@ platforms.
 First, install Homebridge. See https://www.npmjs.com/package/homebridge
 for more information.
 
-Then install this plugin.
+Then install this plugin from GitHub. See "Moving from the original plugin" if you
+already use homebridge-ikea-tradfri-gateway.
 
-    $ sudo npm install homebridge-ikea-tradfri-gateway -g
+    $ npm install https://github.com/stevendark-TSD/homebridge-ikea-tradfri-gateway-next/archive/refs/heads/homebridge-2.tar.gz
 
-If you are having permission problems during install, try this
+Run it in your Homebridge storage folder, for example **/var/lib/homebridge**.
 
-    $ sudo npm install homebridge-ikea-tradfri-gateway -g --unsafe-perm
+## Moving from the original plugin
+
+1. Back up Homebridge.
+2. Uninstall homebridge-ikea-tradfri-gateway, but **keep its configuration**. Both plugins
+   register the platform `Tradfri`, so they cannot be enabled together.
+3. Install this plugin and restart Homebridge.
+
+If the `plugins` or `disabledPlugins` list in **config.json** names the old plugin, change it to
+`homebridge-ikea-tradfri-gateway-next`. Leave `"platform": "Tradfri"` as it is: accessory identities depend on it.
 
 ## Configuration File
 
@@ -49,7 +58,7 @@ Configure your **~/.homebridge/config.json** with the following platform.
 
     "platforms": [
         {
-            "platform": "Ikea Trådfri Gateway",
+            "platform": "Tradfri",
             "name": "Ikea Trådfri Gateway",
             "securityCode" : "this-is-found-on-the-back-of-the-gateway",
             "expose": ["lightbulbs", "outlets", "blinds", "remotes", "airPurifiers", "shortcut-buttons"]
@@ -108,6 +117,7 @@ you will se all you IKEA lightbulbs in your iPhone/iPad Home app.
 
 ## Bugfixes/Updates
 
+- 2026-12-31 - 1.3.0. Homebridge 2 support. Fixed crashes on battery updates from remotes and on failed gateway operations. Low battery status on blinds now updates the battery service. Removed the yow dependency.
 - 2018-01-29 - Can now have accessories with the same name in the IKEA app
 - 2018-02-04 - Updated to work with gateway version 1.3.14. The security code must now be present in **~/.homebrige/config.json**.
 - 2019-01-19 - Added support for outlets.

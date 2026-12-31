@@ -11,7 +11,7 @@
 
     "platforms": [
         {
-            "platform": "Ikea Trådfri Gateway",
+            "platform": "Tradfri",
             "name": "Ikea Trådfri Gateway",
             "securityCode" : "security-code-from-the-back-of-gateway",
             "lowBatteryLimit": 50,

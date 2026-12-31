@@ -122,7 +122,7 @@ module.exports = class AirPurifier extends Device {
                     callback();
             })
             .catch((error) => {
-                this.log.debug(error);
+                this.operationFailed(error, callback);
             });
         };
     }
@@ -146,7 +146,7 @@ module.exports = class AirPurifier extends Device {
                 callback();
         })
         .catch((error) => {
-            this.log(error);
+            this.operationFailed(error, callback);
         });
     }
 
@@ -162,7 +162,7 @@ module.exports = class AirPurifier extends Device {
                 callback();
         })
         .catch((error) => {
-            this.log(error);
+            this.operationFailed(error, callback);
         });
     }
 

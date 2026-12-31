@@ -1,13 +1,10 @@
 "use strict";
 
-var isArray          = require('yow/isArray');
-
 var Lightbulb          = require('./lightbulb.js');
 var WarmWhiteLightbulb = require('./warm-white-lightbulb.js');
 var RgbLightbulb       = require('./rgb-lightbulb.js');
 var Outlet             = require('./outlet.js');
 var Remote             = require('./remote.js');
-var Blind              = require('./blind.js');
 var Blind              = require('./blind.js');
 var AirPurifier        = require('./air-purifier.js');
 var Gateway            = require('./gateway.js');
@@ -57,7 +54,7 @@ module.exports = class Platform extends Gateway {
 
         var expose = {};
 
-        if (isArray(this.config.expose)) {
+        if (Array.isArray(this.config.expose)) {
             this.config.expose.forEach((item) => {
                 expose[item] = true;
             });

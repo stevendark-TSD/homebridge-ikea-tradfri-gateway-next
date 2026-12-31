@@ -78,7 +78,7 @@ module.exports = class Lightbulb extends Device {
                 callback();
         })
         .catch((error) => {
-            this.log(error);
+            this.operationFailed(error, callback);
         });
     }
 
@@ -92,6 +92,9 @@ module.exports = class Lightbulb extends Device {
         .then(() => {
             if (callback)
                 callback();
+        })
+        .catch((error) => {
+            this.operationFailed(error, callback);
         });
     }
 

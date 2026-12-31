@@ -63,6 +63,9 @@ module.exports = class RgbLightbulb extends Lightbulb {
                 if (callback)
                     callback();
             })
+            .catch((error) => {
+                this.operationFailed(error, callback);
+            });
         });
     }
 
@@ -89,6 +92,9 @@ module.exports = class RgbLightbulb extends Lightbulb {
                 if (callback)
                     callback();
             })
+            .catch((error) => {
+                this.operationFailed(error, callback);
+            });
         });
     }
 

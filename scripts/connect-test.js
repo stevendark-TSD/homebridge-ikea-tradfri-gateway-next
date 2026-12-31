@@ -5,7 +5,7 @@ var Path = require('path');
 require('dotenv').config({path: Path.join(process.env.HOME, '.homebridge/.env')});
 
 
-var Gateway = require('./src/gateway.js')
+var Gateway = require('../src/gateway.js')
 var ikea = new Gateway({
     log: console.log,
     host: 'gw-b8d7af2a9d45'

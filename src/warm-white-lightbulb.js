@@ -63,6 +63,9 @@ module.exports = class WarmWhiteLightbulb extends Lightbulb {
             if (callback)
                 callback();
         })
+        .catch((error) => {
+            this.operationFailed(error, callback);
+        });
     }
 
 

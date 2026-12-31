@@ -63,7 +63,7 @@ module.exports = class Outlet extends Device {
                 callback();
         })
         .catch((error) => {
-            this.log(error);
+            this.operationFailed(error, callback);
         });
     }
 
