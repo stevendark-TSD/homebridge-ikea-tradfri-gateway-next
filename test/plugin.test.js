@@ -52,6 +52,13 @@ function battery(platform, hap, id) {
     };
 }
 
+test('accepts both platform names used by the original plugin', () => {
+    const names = [];
+    process.env.HOME = process.env.HOME || '.';
+    require('../index.js')({ registerPlatform: (plugin, name) => names.push(name) });
+    assert.deepStrictEqual(names, ['Ikea Trådfri Gateway', 'Tradfri']);
+});
+
 test('creates an accessory for every device type', async () => {
     const { platform } = await createPlatform();
     assert.strictEqual(Object.keys(platform.devices).length, 8);

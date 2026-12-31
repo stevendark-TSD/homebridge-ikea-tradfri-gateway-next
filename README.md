@@ -35,11 +35,12 @@ Run it in your Homebridge storage folder, for example **/var/lib/homebridge**.
 
 1. Back up Homebridge.
 2. Uninstall homebridge-ikea-tradfri-gateway, but **keep its configuration**. Both plugins
-   register the platform `Tradfri`, so they cannot be enabled together.
+   register the same platform name, so they cannot be enabled together.
 3. Install this plugin and restart Homebridge.
 
-If the `plugins` or `disabledPlugins` list in **config.json** names the old plugin, change it to
-`homebridge-ikea-tradfri-gateway-next`. Leave `"platform": "Tradfri"` as it is: accessory identities depend on it.
+If **config.json** has a `plugins` list naming the old plugin, change that entry to
+`homebridge-ikea-tradfri-gateway-next`. Do not add the new name to `disabledPlugins`; an old entry there is harmless.
+Leave the `"platform"` value as it is, whether `Ikea Trådfri Gateway` or `Tradfri`: accessory identities depend on it.
 
 ## Configuration File
 
@@ -58,7 +59,7 @@ Configure your **~/.homebridge/config.json** with the following platform.
 
     "platforms": [
         {
-            "platform": "Tradfri",
+            "platform": "Ikea Trådfri Gateway",
             "name": "Ikea Trådfri Gateway",
             "securityCode" : "this-is-found-on-the-back-of-the-gateway",
             "expose": ["lightbulbs", "outlets", "blinds", "remotes", "airPurifiers", "shortcut-buttons"]
@@ -117,6 +118,7 @@ you will se all you IKEA lightbulbs in your iPhone/iPad Home app.
 
 ## Bugfixes/Updates
 
+- 2026-12-31 - 1.3.1. Accepts both platform names used by the original plugin, `Ikea Trådfri Gateway` and `Tradfri`.
 - 2026-12-31 - 1.3.0. Homebridge 2 support. Fixed crashes on battery updates from remotes and on failed gateway operations. Low battery status on blinds now updates the battery service. Removed the yow dependency.
 - 2018-01-29 - Can now have accessories with the same name in the IKEA app
 - 2018-02-04 - Updated to work with gateway version 1.3.14. The security code must now be present in **~/.homebrige/config.json**.

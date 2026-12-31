@@ -1,6 +1,6 @@
 {
     "pluginType": "platform",
-    "pluginAlias": "Tradfri",
+    "pluginAlias": "Ikea Trådfri Gateway",
     "singular": true,
     "schema": {
         "type": "object",
